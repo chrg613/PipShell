@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>PipShell</title>
+<link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<main>
+<header>
+<div class="traffic"><button aria-label="Close" data-action="close"></button><button aria-label="Minimize" data-action="min"></button><button aria-label="Zoom" data-action="zoom"></button></div>
+<div id="tabs"></div>
+<button data-action="add" title="New tab (⌘ T)" data-icon="plus"></button>
+<div class="space"></div>
+<button id="switch" data-action="cast" title="Change companion"><span id="castLabel">Relay</span><i data-icon="down"></i></button>
+<button data-action="sound" title="Play original chiptune" data-icon="mute"></button>
+<button data-action="detach" title="Float dancer on the desktop" data-icon="detach"></button>
+<button data-action="settings" title="Appearance" data-icon="settings"></button>
+</header>
+<section>
+<canvas id="city"></canvas>
+<div id="sessions"></div>
+<div id="stars"></div>
+<div id="anchor"></div>
+</section>
+<footer>
+<button data-action="mood" title="Choose a pose"><span class="cat"></span><strong id="name">Relay</strong><span id="state">Dancing</span><i data-icon="down"></i></button>
+<span id="eq"><b></b><b></b><b></b><b></b><b></b></span>
+<div class="space"></div>
+<button data-action="help" id="help" title="Keyboard shortcuts and demo commands">Help <kbd>?</kbd></button>
+<span id="size"></span>
+</footer>
+<aside id="cast" hidden>
+<h3>Choose a dancer</h3>
+<button data-cast="relay">Miku ⇄ Teto <small>Relay</small></button>
+<button data-cast="duo">Duet <small>Both</small></button>
+<button data-cast="miku">Miku</button>
+<button data-cast="teto">Teto</button>
+<button data-cast="pip">Pip</button>
+</aside>
+<aside id="mood" hidden>
+<h3>Companion</h3>
+<button data-mode="dance">Dance</button><button data-mode="idle">Idle</button><button data-mode="nap">Nap</button>
+<hr><button data-mode="yay">Celebrate</button><button data-mode="oops">Oops</button>
+</aside>
+<aside id="settings" hidden>
+<h3>Appearance</h3>
+<label>Text size <input type="range" min="11" max="22" id="font"></label>
+<label>Dancer size <input type="range" min="12" max="46" id="scale"></label>
+<label>Bounce <input type="range" min="40" max="130" id="bounce"></label>
+<label>Night skyline <input type="checkbox" id="sky"></label>
+<label>Show dancer <input type="checkbox" id="visible"></label>
+<label>Auto nap <input type="checkbox" id="rest"></label>
+<button data-action="reset">Reset defaults</button>
+</aside>
+<aside id="helpPanel" hidden>
+<h3>Quick keys</h3>
+<p><kbd>⌘ T</kbd> New tab &nbsp; <kbd>⌘ W</kbd> Close tab</p>
+<p><kbd>⌘ K</kbd> Clear &nbsp; <kbd>⌘ D</kbd> Float dancer</p>
+<p>Click to cheer. Drag and release to throw.</p>
+<p>Right-click to switch poses. Press Esc to return home.</p>
+<div id="guide"></div>
+</aside>
+</main>
+<div id="buddy" role="button" tabindex="0" aria-label="Click to celebrate or fling to bounce."><canvas id="sprite" width="800" height="880"></canvas><button id="dock" data-action="dock" title="Return to terminal" data-icon="dock"></button></div>
+<button id="restore" hidden><span class="cat"></span> PipShell</button>
+<script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+<script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+<script src="sky.js"></script>
+<script src="flight.js"></script>
+<script src="duet.js"></script>
+<script src="pip.js"></script>
+<script src="sound.js"></script>
+<script src="ui.js"></script>
+</body></html>

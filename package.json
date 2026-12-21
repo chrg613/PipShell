@@ -1,0 +1,31 @@
+{
+  "name": "pipshell",
+  "version": "2.0.0",
+  "description": "A dancing desktop friend for your terminal",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node physics.test.js && node test.js",
+    "preview": "node build-preview.js",
+    "install:mac": "zsh Install-Mac.command"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/space-grotesk": "5.3.1",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "electron": "45.8.2",
+    "node-pty": "1.1.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "allowScripts": {
+    "node-pty": true
+  }
+}
