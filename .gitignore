@@ -8,3 +8,5 @@ node_modules/
 *.mp4
 PipShell*.html
 dist/
+
+shell/.zsh_history*
